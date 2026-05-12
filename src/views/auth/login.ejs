@@ -109,7 +109,7 @@
                                 id="togglePassword"
                                 class="toggle-password"
                             >
-                                <i class="bi bi-eye" id="toggleIcon"></i>
+                                <span id="toggleText">Show</span>
                             </button>
 
                         </div>
@@ -169,15 +169,17 @@
 <script>
     const passwordInput = document.getElementById("password");
     const toggleBtn = document.getElementById("togglePassword");
-    const icon = document.getElementById("toggleIcon");
+    const toggleText = document.getElementById("toggleText");
 
     toggleBtn.addEventListener("click", () => {
+
         const isPassword = passwordInput.type === "password";
 
         passwordInput.type = isPassword ? "text" : "password";
 
-        icon.classList.toggle("bi-eye");
-        icon.classList.toggle("bi-eye-slash");
+        toggleText.textContent = isPassword
+            ? "Hide"
+            : "Show";
     });
 </script>
 
